@@ -20,7 +20,7 @@ A full-stack blogging platform built with Next.js and Supabase, featuring AI-gen
 ## Project Setup
 
 ### 1. Clone the repository
-git clone https://github.com/yourusername/blog-website.git
+git clone https://github.com/garizee/blog-website.git
 cd blog-website
 
 ### 2. Install dependencies
