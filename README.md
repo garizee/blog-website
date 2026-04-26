@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# BlogSpace - AI-Powered Blogging Platform
 
-## Getting Started
+A full-stack blogging platform built with Next.js and Supabase, featuring AI-generated post summaries.
 
-First, run the development server:
+## Tech Stack
+- **Frontend + Backend:** Next.js 16 (App Router)
+- **Database + Auth:** Supabase
+- **AI Integration:** Google Gemini AI API
+- **Deployment:** Vercel
+- **Styling:** Tailwind CSS
 
-```bash
+## Features
+- Three user roles: Author, Viewer, Admin
+- Create, edit, and view blog posts
+- AI-generated ~200-word summaries on post creation
+- Comment system
+- Search and pagination
+- Role-based access control
+
+## Project Setup
+
+### 1. Clone the repository
+git clone https://github.com/yourusername/blog-website.git
+cd blog-website
+
+### 2. Install dependencies
+npm install
+
+### 3. Set up environment variables
+Create a `.env.local` file in the root directory:
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+GOOGLE_AI_API_KEY=your_google_ai_key
+
+### 4. Set up Supabase Database
+Run the SQL from the database setup section in Supabase SQL Editor.
+
+### 5. Run locally
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Deployment Steps
+1. Push code to GitHub
+2. Go to vercel.com and import the GitHub repository
+3. Add all 4 environment variables in Vercel dashboard
+4. Click Deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## User Roles
+- **Viewer:** Can read posts, read summaries, comment
+- **Author:** Can create posts, edit their own posts, view comments
+- **Admin:** Can view all posts, edit any post, monitor comments
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## To change a user role
+Run this in Supabase SQL Editor:
+update public.users set role = 'author' where email = 'user@email.com';
